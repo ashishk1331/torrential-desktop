@@ -11,6 +11,7 @@ Target platforms: macOS (Apple silicon), Windows x64, Linux x64.
 
 - `README.md` — this file
 - `docs/desktop-tauri-plan.md` — the desktop app plan
+- `docs/android-tv-plan.md` — the Android TV client plan
 - `DESIGN.md` — design system
 - Implementation — to be added
 
