@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14120f">
+  <title>Download torrential</title>
+  <style>
+    :root { color-scheme: dark; --bg: #14120f; --raised: #1d1a16; --line: #2a2620; --ink: #f0e9dc; --soft: #bdb5a6; --muted: #837c70; --action: #a6c79a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--soft); font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
+    main { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+    .banner { width: 100%; height: auto; display: block; border-radius: 16px; }
+    h1 { margin: 0; color: var(--ink); font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; letter-spacing: -0.03em; }
+    p { margin: 0; max-width: 48ch; color: var(--soft); }
+    .actions { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+    .button:hover { background: #fff; transform: translateY(-1px); }
+    .button[aria-disabled="true"] { opacity: .6; pointer-events: none; }
+    .meta { color: var(--muted); font-size: 0.875rem; }
+    .other { width: 100%; border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .other a { color: var(--action); text-decoration: none; }
+    .other a:hover { text-decoration: underline; }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 0.9rem; }
+    footer { color: var(--muted); font-size: 0.8rem; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="banner" src="banner.svg" alt="torrential — Find films and shows. Watch them while they download.">
+    <h1 id="heading">Download torrential</h1>
+    <p id="lead">Find films and shows and watch them while they download.</p>
+    <div class="actions">
+      <a id="primary" class="button" href="https://github.com/ashishk1331/torrential-desktop/releases/latest" aria-disabled="true">Choose your download</a>
+      <span id="meta" class="meta">Checking the latest release…</span>
+    </div>
+    <section class="other" aria-live="polite">
+      <div id="links" class="row"></div>
+      <p class="meta" id="fallback"></p>
+    </section>
+    <footer>Torrential is open source. <a href="https://github.com/ashishk1331/torrential-desktop">View the repository</a>.</footer>
+  </main>
+  <script>
+    const REPO = "ashishk1331/torrential-desktop";
+    const RELEASES = `https://github.com/${REPO}/releases/latest`;
+    const API = `https://api.github.com/repos/${REPO}/releases/latest`;
+    const $ = (id) => document.getElementById(id);
+
+    function detectOS() {
+      const ua = navigator.userAgent || "";
+      const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+      if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+      if (/android/i.test(ua)) return "android";
+      if (/win/i.test(platform) || /windows/i.test(ua)) return "windows";
+      if (/mac/i.test(platform) || /mac os x/i.test(ua)) return "macos";
+      if (/linux/i.test(platform) || /linux/i.test(ua)) return "linux";
+      return "unknown";
+    }
+
+    const OS = detectOS();
+    const NAMES = { windows: "Windows", macos: "macOS (Apple silicon)", linux: "Linux", ios: "iPhone or iPad", android: "Android", unknown: "your computer" };
+
+    function pickAsset(assets, os) {
+      if (os === "windows") return assets.find((a) => /\.exe$/i.test(a.name));
+      if (os === "macos") return assets.find((a) => /\.dmg$/i.test(a.name)) || assets.find((a) => /\.app\.tar\.gz$/i.test(a.name));
+      if (os === "linux") return assets.find((a) => /\.AppImage$/i.test(a.name)) || assets.find((a) => /\.deb$/i.test(a.name));
+      return null;
+    }
+
+    function size(bytes) {
+      if (!bytes) return "";
+      const mb = bytes / 1024 / 1024;
+      return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function linkFor(asset, label) {
+      const a = document.createElement("a");
+      a.href = asset ? asset.browser_download_url : RELEASES;
+      a.textContent = label || (asset ? asset.name : "All releases");
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    }
+
+    function render(release) {
+      const assets = release.assets || [];
+      const version = release.tag_name || "latest";
+      const chosen = pickAsset(assets, OS);
+      const supported = ["windows", "macos", "linux"].includes(OS);
+      $("heading").textContent = supported ? `Download torrential for ${NAMES[OS]}` : "Download torrential";
+      $("lead").textContent = supported
+        ? "The installer includes the Torrential engine. Your films and downloads stay on your computer."
+        : "Choose the download for your computer.";
+      $("primary").href = chosen ? chosen.browser_download_url : RELEASES;
+      $("primary").textContent = chosen ? `Download for ${NAMES[OS]}` : "Open the latest release";
+      $("primary").removeAttribute("aria-disabled");
+      $("meta").textContent = chosen
+        ? `Version ${version}${chosen.size ? ` · ${size(chosen.size)}` : ""}`
+        : `Version ${version} · pick a platform below`;
+      const links = $("links");
+      links.textContent = "";
+      for (const [os, label] of [["macos", "macOS"], ["windows", "Windows"], ["linux", "Linux"]]) {
+        const asset = pickAsset(assets, os);
+        if (asset) links.append(linkFor(asset, label));
+      }
+      links.append(linkFor(null, "All files"));
+      $("fallback").textContent = supported ? "" : "Automatic detection did not recognise this system.";
+    }
+
+    fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+      .then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+      .then(render)
+      .catch(() => {
+        $("primary").href = RELEASES;
+        $("primary").textContent = "Open the latest release";
+        $("primary").removeAttribute("aria-disabled");
+        $("meta").textContent = "Latest releases on GitHub";
+        $("links").append(linkFor(null, "All releases"));
+      });
+  </script>
+</body>
+</html>
