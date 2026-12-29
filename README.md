@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/banner.png" alt="torrential — Find films and shows. Watch them while they download." width="100%">
+  <img src="docs/banner.jpg" alt="torrential — Find films and shows. Watch them while they download." width="100%">
 </div>
 
 # torrential

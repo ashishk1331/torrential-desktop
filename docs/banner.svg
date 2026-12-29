@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
-  <rect width="1280" height="400" rx="32" fill="#14120f"/>
-  <rect x="1" y="1" width="1278" height="398" rx="31" fill="none" stroke="#2a2620" stroke-width="2"/>
-  <svg x="238" y="118" width="168" height="162.5" viewBox="0 0 31.75 30.7">
-    <path fill="#f0e9dc" fill-rule="evenodd" d="M1.5 0H30.25A1.5 1.5 0 0 1 31.75 1.5V18.6A1.5 1.5 0 0 1 30.25 20.1H22.675A1.5 1.5 0 0 0 21.175 21.6V29.2A1.5 1.5 0 0 1 19.675 30.7H12.075A1.5 1.5 0 0 1 10.575 29.2V21.6A1.5 1.5 0 0 0 9.075 20.1H1.5A1.5 1.5 0 0 1 0 18.6V1.5A1.5 1.5 0 0 1 1.5 0Z M3.1 1.6A1.5 1.5 0 0 0 1.6 3.1V8.05A1.5 1.5 0 0 0 3.1 9.55H9.075A1.5 1.5 0 0 1 10.575 11.05V18.6A1.5 1.5 0 0 0 12.075 20.1H19.675A1.5 1.5 0 0 0 21.175 18.6V11.05A1.5 1.5 0 0 1 22.675 9.55H28.65A1.5 1.5 0 0 0 30.15 8.05V3.1A1.5 1.5 0 0 0 28.65 1.6Z"/>
-  </svg>
-  <text x="456" y="222" fill="#f0e9dc" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="112" font-weight="700" letter-spacing="-4">torrential</text>
-  <text x="462" y="270" fill="#a6c79a" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="23" letter-spacing="0.2">Find films and shows. Watch them while they download.</text>
-</svg>
