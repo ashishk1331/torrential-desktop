@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "wakko",
+  "productName": "torrential",
   "version": "0.9.4",
   "identifier": "dev.torrential.desktop",
   "build": {
@@ -19,7 +19,7 @@
     "createUpdaterArtifacts": true,
     "category": "Entertainment",
     "shortDescription": "Find films and shows and watch them while they download",
-    "longDescription": "wakko is a desktop app for finding films and shows and watching them while they download. It bundles the Torrential engine and web UI behind a native window.",
+    "longDescription": "torrential is a desktop app for finding films and shows and watching them while they download. It bundles the Torrential engine and web UI behind a native window.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

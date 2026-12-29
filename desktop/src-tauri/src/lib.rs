@@ -1,4 +1,4 @@
-//! The wakko desktop shell: application lifecycle, the engine supervisor, native menus and
+//! The torrential desktop shell: application lifecycle, the engine supervisor, native menus and
 //! tray, and the bridge between the local splash window and the engine-served web UI.
 
 mod engine;
@@ -67,7 +67,7 @@ pub fn run() {
             app.manage(supervisor.clone());
             app.manage(DesktopState { supervisor: supervisor.clone(), start_hidden, quitting: AtomicBool::new(false) });
             if let Err(error) = window::show_splash(&handle, start_hidden) {
-                eprintln!("wakko: cannot show the splash window: {error}");
+                eprintln!("torrential: cannot show the splash window: {error}");
             }
             menu::install(app)?;
             spawn_start(&handle, supervisor, start_hidden);
@@ -97,7 +97,7 @@ pub fn run() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("error while building wakko")
+        .expect("error while building torrential")
         .run(|app, event| match event {
             RunEvent::ExitRequested { api, .. } => {
                 let quitting =
@@ -141,9 +141,9 @@ fn show_tray_notice_once(app: &AppHandle) {
     let _ = fs::write(&marker, b"shown");
     app.dialog()
         .message(
-            "wakko keeps running in the tray so downloads and phone or TV access continue.\n\nUse Quit in the tray or app menu to stop wakko and its engine.",
+            "torrential keeps running in the tray so downloads and phone or TV access continue.\n\nUse Quit in the tray or app menu to stop torrential and its engine.",
         )
-        .title("wakko")
+        .title("torrential")
         .kind(MessageDialogKind::Info)
         .buttons(MessageDialogButtons::Ok)
         .show(|_| {});
@@ -157,7 +157,7 @@ fn spawn_start(app: &AppHandle, supervisor: Arc<Supervisor>, start_hidden: bool)
             let sup = supervisor.clone();
             let _ = handle.run_on_main_thread(move || {
                 if let Err(error) = window::show_engine(&app_for_ui, &running.url, start_hidden) {
-                    eprintln!("wakko: cannot show the main window: {error}");
+                    eprintln!("torrential: cannot show the main window: {error}");
                 }
                 if !versions_match(env!("CARGO_PKG_VERSION"), &running.hello.engine_version) {
                     version_mismatch_dialog(&app_for_ui, sup.clone(), &running.hello.engine_version);
@@ -166,11 +166,11 @@ fn spawn_start(app: &AppHandle, supervisor: Arc<Supervisor>, start_hidden: bool)
             });
         }
         Err(error) => {
-            eprintln!("wakko: {error}");
+            eprintln!("torrential: {error}");
             let app_for_ui = handle.clone();
             let _ = handle.run_on_main_thread(move || {
                 if let Err(show) = window::show_splash(&app_for_ui, false) {
-                    eprintln!("wakko: cannot show the boot-error window: {show}");
+                    eprintln!("torrential: cannot show the boot-error window: {show}");
                 }
             });
         }
@@ -195,11 +195,11 @@ fn spawn_monitor(app: &AppHandle, supervisor: Arc<Supervisor>) {
                     return;
                 }
                 Watch::Lost(error) => {
-                    eprintln!("wakko: {}", error.message);
+                    eprintln!("torrential: {}", error.message);
                     let app_for_ui = handle.clone();
                     let _ = handle.run_on_main_thread(move || {
                         if let Err(show) = window::show_boot(&app_for_ui) {
-                            eprintln!("wakko: cannot show the reconnect window: {show}");
+                            eprintln!("torrential: cannot show the reconnect window: {show}");
                         }
                     });
                     return;
@@ -217,7 +217,7 @@ fn version_mismatch_dialog(app: &AppHandle, supervisor: Arc<Supervisor>, engine_
     let handle = app.clone();
     app.dialog()
         .message(message)
-        .title("wakko")
+        .title("torrential")
         .kind(MessageDialogKind::Warning)
         .buttons(MessageDialogButtons::OkCancelCustom("Keep Running".to_string(), "Stop Engine".to_string()))
         .show_with_result(move |result| {
@@ -260,7 +260,7 @@ fn splash_retry(app: AppHandle, state: State<'_, DesktopState>) {
 
 #[tauri::command]
 fn splash_open_log(app: AppHandle) -> Result<(), String> {
-    let supervisor = app.try_state::<Arc<Supervisor>>().ok_or_else(|| "wakko is not ready".to_string())?;
+    let supervisor = app.try_state::<Arc<Supervisor>>().ok_or_else(|| "torrential is not ready".to_string())?;
     let log = supervisor.paths().log();
     let target = if log.exists() { log } else { supervisor.paths().state.clone() };
     tauri_plugin_opener::open_path(target.to_string_lossy().into_owned(), None::<&str>)

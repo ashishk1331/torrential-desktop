@@ -26,9 +26,11 @@ pub fn check_for_updates(app: &AppHandle) {
             }
         };
         match updater.check().await {
-            Ok(None) => {
-                notice(&handle, "wakko is up to date", "You are running the latest version of wakko.".to_string())
-            }
+            Ok(None) => notice(
+                &handle,
+                "torrential is up to date",
+                "You are running the latest version of torrential.".to_string(),
+            ),
             Err(error) => notice(&handle, "Could not check for updates", error.to_string()),
             Ok(Some(update)) => prompt_install(&handle, update),
         }
@@ -49,7 +51,7 @@ fn prompt_install(app: &AppHandle, update: Update) {
     let handle = app.clone();
     app.dialog()
         .message(format!(
-            "wakko {version} is available.\n\nInstall the update now? wakko will stop its engine, install the update, and restart."
+            "torrential {version} is available.\n\nInstall the update now? torrential will stop its engine, install the update, and restart."
         ))
         .title("Update Available")
         .kind(MessageDialogKind::Info)

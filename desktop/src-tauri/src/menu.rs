@@ -52,12 +52,12 @@ fn build_menu(app: &App) -> tauri::Result<Menu<Wry>> {
 
     #[cfg(target_os = "macos")]
     {
-        let about = MenuItemBuilder::with_id("about", "About wakko").build(app)?;
+        let about = MenuItemBuilder::with_id("about", "About torrential").build(app)?;
         let hide = PredefinedMenuItem::hide(app, None)?;
         let hide_others = PredefinedMenuItem::hide_others(app, None)?;
         let show_all = PredefinedMenuItem::show_all(app, None)?;
-        let quit = MenuItemBuilder::with_id("quit", "Quit wakko").accelerator("CmdOrCtrl+Q").build(app)?;
-        let app_menu = SubmenuBuilder::new(app, "wakko")
+        let quit = MenuItemBuilder::with_id("quit", "Quit torrential").accelerator("CmdOrCtrl+Q").build(app)?;
+        let app_menu = SubmenuBuilder::new(app, "torrential")
             .item(&about)
             .item(&updates)
             .separator()
@@ -81,11 +81,11 @@ fn build_menu(app: &App) -> tauri::Result<Menu<Wry>> {
     {
         let downloads = MenuItemBuilder::with_id("downloads", "Open Downloads Folder").build(app)?;
         let add_device = MenuItemBuilder::with_id("add-device", "Add a Device…").build(app)?;
-        let quit = MenuItemBuilder::with_id("quit", "Quit wakko").accelerator("CmdOrCtrl+Q").build(app)?;
+        let quit = MenuItemBuilder::with_id("quit", "Quit torrential").accelerator("CmdOrCtrl+Q").build(app)?;
         let file =
             SubmenuBuilder::new(app, "File").item(&downloads).item(&add_device).separator().item(&quit).build()?;
 
-        let about = MenuItemBuilder::with_id("about", "About wakko").build(app)?;
+        let about = MenuItemBuilder::with_id("about", "About torrential").build(app)?;
         let help = SubmenuBuilder::new(app, "Help").item(&updates).item(&logs).item(&about).build()?;
 
         MenuBuilder::new(app).item(&file).item(&edit).item(&view).item(&help).build()
@@ -93,7 +93,7 @@ fn build_menu(app: &App) -> tauri::Result<Menu<Wry>> {
 }
 
 fn build_tray(app: &App) -> tauri::Result<()> {
-    let open = MenuItemBuilder::with_id("open", "Open wakko").build(app)?;
+    let open = MenuItemBuilder::with_id("open", "Open torrential").build(app)?;
     let downloads = MenuItemBuilder::with_id("downloads", "Open Downloads Folder").build(app)?;
     let add_device = MenuItemBuilder::with_id("add-device", "Add a Device…").build(app)?;
     let updates = MenuItemBuilder::with_id("check-updates", "Check for Updates…").build(app)?;
@@ -111,7 +111,7 @@ fn build_tray(app: &App) -> tauri::Result<()> {
         .build()?;
 
     let mut builder = TrayIconBuilder::with_id("torrential-tray")
-        .tooltip("wakko")
+        .tooltip("torrential")
         .menu(&tray_menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| handle_menu_event(app, event.id().as_ref()))
@@ -216,8 +216,8 @@ fn show_about(app: &AppHandle) {
     let version = app.package_info().version.to_string();
     let _ = app
         .dialog()
-        .message(format!("wakko {version}\n\nFind films and shows and watch them while they download."))
-        .title("About wakko")
+        .message(format!("torrential {version}\n\nFind films and shows and watch them while they download."))
+        .title("About torrential")
         .kind(MessageDialogKind::Info)
         .blocking_show();
 }

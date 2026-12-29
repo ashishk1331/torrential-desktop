@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="docs/banner.png" alt="wakko — Find films and shows. Watch them while they download." width="100%">
+  <img src="docs/banner.png" alt="torrential — Find films and shows. Watch them while they download." width="100%">
 </div>
 
-# wakko
+# torrential
 
 A cross-platform desktop app for finding films and shows and watching
-them while they download. wakko bundles the Torrential engine behind a native
+them while they download. torrential bundles the Torrential engine behind a native
 Tauri v2 window. The app is a
 small Tauri v2 shell around the Torrential Blood engine: it bundles the engine as
 a sidecar and serves the existing web UI from loopback in a native window.
@@ -19,9 +19,9 @@ a sidecar and serves the existing web UI from loopback in a native window.
 1. Download the installer for your platform from the
    [releases page](https://github.com/ashishk1331/torrential-desktop/releases) or
    the [download page](https://ashishk1331.github.io/torrential-desktop/).
-2. Open wakko. It starts its own Torrential engine if one is not already
+2. Open torrential. It starts its own Torrential engine if one is not already
    running, or attaches to an engine already running on the same machine.
-3. Search for a film or show and play it. wakko keeps the download running
+3. Search for a film or show and play it. torrential keeps the download running
    after the window is closed and can be reopened from the tray.
 4. Search torrents and add Torznab sources from the engine's own configuration.
 5. Optional: connect TMDB from **Settings** to sync saved titles to your TMDB

@@ -1,4 +1,4 @@
-# wakko
+# torrential
 
 The Tauri v2 shell around the Torrential engine. The shell starts or attaches to
 the engine, shows a small local splash/boot-error window while it waits, then
@@ -203,7 +203,7 @@ The shell and the engine's separate desktop PR rely on this contract:
   this. Quit from the tray or app menu stops the owned engine gracefully
   (`Shutdown{asked:true}`) and exits; an externally started engine is left
   running.
-- Tray menu: Open wakko, Open Downloads Folder, Add a Device, Check for
+- Tray menu: Open torrential, Open Downloads Folder, Add a Device, Check for
   Updates…, Start at Login, Quit. On Linux GNOME, tray support depends on the
   AppIndicator extension; the window/menu remain available without it.
 - Start at login is opt-in via the Tauri autostart plugin and starts hidden to
@@ -218,7 +218,7 @@ The shell and the engine's separate desktop PR rely on this contract:
 
 ## Icons
 
-The wakko W brand mark from the saved logo is recolored to the app palette and
+The torrential T mark from the saved logo is recolored to the app palette and
 drawn in `desktop/icons/icon.svg`; icons are generated from the same geometry
 with Pillow:
 

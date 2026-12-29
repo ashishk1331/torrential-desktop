@@ -60,7 +60,7 @@ pub fn show_splash(app: &AppHandle, hidden: bool) -> tauri::Result<WebviewWindow
         return Ok(window);
     }
     WebviewWindowBuilder::new(app, "splash", WebviewUrl::App("index.html".into()))
-        .title("wakko")
+        .title("torrential")
         .inner_size(480.0, 320.0)
         .resizable(false)
         .maximizable(false)
@@ -99,7 +99,7 @@ pub fn show_engine(app: &AppHandle, url: &str, start_hidden: bool) -> tauri::Res
         return Ok(());
     }
     let main = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(parsed))
-        .title("wakko")
+        .title("torrential")
         .inner_size(1200.0, 800.0)
         .min_inner_size(720.0, 520.0)
         .background_color(PAPER)
@@ -141,13 +141,13 @@ pub fn show_main(app: &AppHandle) {
     if let Some(supervisor) = app.try_state::<Arc<Supervisor>>() {
         if let Some(origin) = supervisor.origin() {
             if let Err(error) = show_engine(app, &format!("{origin}/"), false) {
-                eprintln!("wakko: cannot show the main window: {error}");
+                eprintln!("torrential: cannot show the main window: {error}");
             }
             return;
         }
     }
     if let Err(error) = show_splash(app, false) {
-        eprintln!("wakko: cannot show the splash window: {error}");
+        eprintln!("torrential: cannot show the splash window: {error}");
     }
 }
 
@@ -165,7 +165,7 @@ pub fn navigate_main(app: &AppHandle, path: &str) {
         let _ = main.unminimize();
         let _ = main.set_focus();
     } else if let Err(error) = show_engine(app, &target, false) {
-        eprintln!("wakko: cannot open {target}: {error}");
+        eprintln!("torrential: cannot open {target}: {error}");
     }
 }
 
@@ -186,7 +186,7 @@ pub fn toggle_fullscreen(app: &AppHandle) {
 pub fn show_restart_splash(app: &AppHandle) {
     close_main(app);
     if let Err(error) = show_splash(app, false) {
-        eprintln!("wakko: cannot show the splash window: {error}");
+        eprintln!("torrential: cannot show the splash window: {error}");
     }
 }
 

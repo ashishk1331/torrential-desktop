@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14120f">
-  <title>Download wakko</title>
+  <title>Download torrential</title>
   <style>
     :root { color-scheme: dark; --bg: #14120f; --raised: #1d1a16; --line: #2a2620; --ink: #f0e9dc; --soft: #bdb5a6; --muted: #837c70; --action: #a6c79a; }
     * { box-sizing: border-box; }
@@ -28,8 +28,8 @@
 </head>
 <body>
   <main>
-    <img class="banner" src="banner.svg" alt="wakko — Find films and shows. Watch them while they download.">
-    <h1 id="heading">Download wakko</h1>
+    <img class="banner" src="banner.svg" alt="torrential — Find films and shows. Watch them while they download.">
+    <h1 id="heading">Download torrential</h1>
     <p id="lead">Find films and shows and watch them while they download.</p>
     <div class="actions">
       <a id="primary" class="button" href="https://github.com/ashishk1331/torrential-desktop/releases/latest" aria-disabled="true">Choose your download</a>
@@ -39,7 +39,7 @@
       <div id="links" class="row"></div>
       <p class="meta" id="fallback"></p>
     </section>
-    <footer>wakko is open source. <a href="https://github.com/ashishk1331/torrential-desktop">View the repository</a>.</footer>
+    <footer>torrential is open source. <a href="https://github.com/ashishk1331/torrential-desktop">View the repository</a>.</footer>
   </main>
   <script>
     const REPO = "ashishk1331/torrential-desktop";
@@ -88,7 +88,7 @@
       const version = release.tag_name || "latest";
       const chosen = pickAsset(assets, OS);
       const supported = ["windows", "macos", "linux"].includes(OS);
-      $("heading").textContent = supported ? `Download wakko for ${NAMES[OS]}` : "Download wakko";
+      $("heading").textContent = supported ? `Download torrential for ${NAMES[OS]}` : "Download torrential";
       $("lead").textContent = supported
         ? "The installer includes the Torrential engine. Your films and downloads stay on your computer."
         : "Choose the download for your computer.";

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>wakko</title>
+<title>torrential</title>
 <style>
   :root {
     --paper: #14120f;
@@ -246,11 +246,11 @@
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
         <rect x="0.75" y="0.75" width="198.5" height="198.5" rx="43.25" fill="#14120f" stroke="#3b3730" stroke-width="1.5"/>
-        <g transform="translate(-597.97058,-48.588848)" fill="#f0e9dc">
-          <path d="m 659.34819,188.77607 c -0.19382,-0.44702 -2.12655,-6.66476 -4.29498,-13.81719 -3.85867,-12.72762 -9.8284,-32.24138 -14.90222,-48.71219 -1.4485,-4.70212 -2.40695,-8.38976 -2.22732,-8.56942 0.39865,-0.39864 17.68925,-5.75363 18.57776,-5.75363 0.5102,0 0.86509,0.67182 1.57432,2.98019 0.50362,1.63908 3.30931,10.77974 6.23487,20.31255 4.80927,15.67074 5.34353,17.19451 5.57282,15.89428 0.13946,-0.79097 0.60716,-3.63261 1.03931,-6.31476 3.96448,-24.60562 13.12388,-37.20706 27.04406,-37.20706 13.46801,0 22.50412,12.03136 26.7234,35.5815 0.39156,2.18546 0.82837,5.16256 0.97071,6.61579 0.14235,1.45322 0.38766,2.50983 0.54514,2.34801 0.15748,-0.16181 0.77687,-1.95196 1.37644,-3.97812 3.05283,-10.31661 11.00626,-36.08183 11.20092,-36.28547 0.12288,-0.12848 4.53111,1.09839 9.79609,2.72651 8.50765,2.63089 9.55933,3.03869 9.45273,3.66544 -0.0659,0.38786 -2.04303,6.96357 -4.39346,14.61269 -2.35043,7.64912 -4.51398,14.72027 -4.80787,15.71365 -0.68392,2.31163 -9.64482,31.57391 -11.31086,36.93613 l -1.26264,4.06387 h -14.20822 -14.20824 l -0.22386,-8.57928 c -0.54632,-20.93638 -1.80171,-31.02905 -5.14845,-41.39119 -1.36587,-4.22896 -3.7461,-9.73257 -4.37815,-10.1232 -0.50884,-0.31448 -3.00151,4.89157 -4.57266,9.55021 -3.42874,10.1666 -5.25312,25.1568 -5.26109,43.22849 l -0.002,7.31497 h -14.27641 -14.27646 z"/>
-        </g>
+        <svg x="44" y="45.85" width="112" height="108.3" viewBox="0 0 31.75 30.7">
+          <path fill="#f0e9dc" fill-rule="evenodd" d="M1.5 0H30.25A1.5 1.5 0 0 1 31.75 1.5V18.6A1.5 1.5 0 0 1 30.25 20.1H22.675A1.5 1.5 0 0 0 21.175 21.6V29.2A1.5 1.5 0 0 1 19.675 30.7H12.075A1.5 1.5 0 0 1 10.575 29.2V21.6A1.5 1.5 0 0 0 9.075 20.1H1.5A1.5 1.5 0 0 1 0 18.6V1.5A1.5 1.5 0 0 1 1.5 0Z M3.1 1.6A1.5 1.5 0 0 0 1.6 3.1V8.05A1.5 1.5 0 0 0 3.1 9.55H9.075A1.5 1.5 0 0 1 10.575 11.05V18.6A1.5 1.5 0 0 0 12.075 20.1H19.675A1.5 1.5 0 0 0 21.175 18.6V11.05A1.5 1.5 0 0 1 22.675 9.55H28.65A1.5 1.5 0 0 0 30.15 8.05V3.1A1.5 1.5 0 0 0 28.65 1.6Z"/>
+        </svg>
       </svg>
-      <h1 class="brand-name">wakko</h1>
+      <h1 class="brand-name">torrential</h1>
     </div>
 
     <section class="panel" id="starting" role="status" aria-live="polite">
@@ -363,7 +363,7 @@
       return true;
     }
     if (state.status === "ready") {
-      showStarting("Opening wakko…");
+      showStarting("Opening torrential…");
       return false;
     }
     if (state.status === "failed") {
@@ -432,8 +432,8 @@
 
   if (!window.__TAURI_INTERNALS__ || typeof window.__TAURI_INTERNALS__.invoke !== "function") {
     showFailed({
-      message: "The desktop bridge is unavailable, so wakko can't reach the engine.",
-      detail: "window.__TAURI_INTERNALS__.invoke is missing. Open this window from the wakko desktop app.",
+      message: "The desktop bridge is unavailable, so torrential can't reach the engine.",
+      detail: "window.__TAURI_INTERNALS__.invoke is missing. Open this window from the torrential desktop app.",
       log: ""
     });
     return;

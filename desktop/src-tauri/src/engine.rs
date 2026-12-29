@@ -471,7 +471,7 @@ impl Supervisor {
             version,
             engine,
             inner: Mutex::new(Inner {
-                status: SplashState::Starting { message: "Starting wakko…".to_string() },
+                status: SplashState::Starting { message: "Starting torrential…".to_string() },
                 child: None,
                 owner: None,
                 engine_pid: None,
@@ -522,7 +522,7 @@ impl Supervisor {
             }
             inner.owner = None;
             inner.engine_pid = None;
-            inner.status = SplashState::Starting { message: "Starting wakko…".to_string() };
+            inner.status = SplashState::Starting { message: "Starting torrential…".to_string() };
             inner.generation += 1;
             inner.generation
         };
@@ -552,7 +552,7 @@ impl Supervisor {
 
     fn start_inner(&self) -> Result<Running, BootError> {
         self.paths.make_state().map_err(|error| BootError {
-            message: "wakko could not prepare its state folder".to_string(),
+            message: "torrential could not prepare its state folder".to_string(),
             detail: Some(format!("{}: {error}", self.paths.state.display())),
             log: self.paths.log(),
         })?;
@@ -608,14 +608,14 @@ impl Supervisor {
             Ok(file) => file,
             Err(error) => {
                 return Err(BootError {
-                    message: "wakko could not write its engine log".to_string(),
+                    message: "torrential could not write its engine log".to_string(),
                     detail: Some(format!("{}: {error}", self.paths.log().display())),
                     log: self.paths.log(),
                 });
             }
         };
         let stderr = log.try_clone().map_err(|error| BootError {
-            message: "wakko could not write its engine log".to_string(),
+            message: "torrential could not write its engine log".to_string(),
             detail: Some(error.to_string()),
             log: self.paths.log(),
         })?;
@@ -628,7 +628,7 @@ impl Supervisor {
             .stderr(Stdio::from(stderr));
         platform::hide_console(&mut command);
         let child = command.spawn().map_err(|error| BootError {
-            message: "wakko could not start its engine".to_string(),
+            message: "torrential could not start its engine".to_string(),
             detail: Some(format!("{}: {error}", engine.display())),
             log: self.paths.log(),
         })?;
@@ -666,7 +666,7 @@ impl Supervisor {
                     }
                     Err(error) => {
                         return Err(BootError {
-                            message: "wakko lost track of its engine while starting".to_string(),
+                            message: "torrential lost track of its engine while starting".to_string(),
                             detail: Some(error.to_string()),
                             log: self.paths.log(),
                         });
@@ -773,7 +773,7 @@ impl Supervisor {
                     Err(error) => {
                         inner.child = None;
                         let error = BootError {
-                            message: "wakko lost track of its engine".to_string(),
+                            message: "torrential lost track of its engine".to_string(),
                             detail: Some(error.to_string()),
                             log: self.paths.log(),
                         };
