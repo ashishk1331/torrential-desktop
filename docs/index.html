@@ -4,43 +4,116 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14120f">
-  <title>Download torrential</title>
+  <title>torrential</title>
+  <link rel="icon" type="image/svg+xml" href="t-logo.svg">
   <style>
-    :root { color-scheme: dark; --bg: #14120f; --raised: #1d1a16; --line: #2a2620; --ink: #f0e9dc; --soft: #bdb5a6; --muted: #837c70; --action: #a6c79a; }
+    @font-face {
+      font-family: "InterVariable";
+      src: url("InterVariable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      --color-paper: #14120f;
+      --color-raised: #1d1a16;
+      --color-rule: #3b3730;
+      --color-ink: #f0e9dc;
+      --color-soft: #bdb5a6;
+      --color-pencil: #837c70;
+      --color-action: #a6c79a;
+      --color-error: #e2806e;
+      --font-sans: "InterVariable", ui-sans-serif, system-ui, sans-serif;
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--soft); font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
-    main { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
-    .banner { width: 100%; height: auto; display: block; border-radius: 16px; }
-    h1 { margin: 0; color: var(--ink); font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; letter-spacing: -0.03em; }
-    p { margin: 0; max-width: 48ch; color: var(--soft); }
-    .actions { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; transition: transform .15s ease, background .15s ease; }
-    .button:hover { background: #fff; transform: translateY(-1px); }
-    .button[aria-disabled="true"] { opacity: .6; pointer-events: none; }
-    .meta { color: var(--muted); font-size: 0.875rem; }
-    .other { width: 100%; border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
-    .other a { color: var(--action); text-decoration: none; }
-    .other a:hover { text-decoration: underline; }
-    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 0.9rem; }
-    footer { color: var(--muted); font-size: 0.8rem; }
-    footer a { color: var(--muted); }
+    html { background: var(--color-paper); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--color-paper);
+      color: var(--color-soft);
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .page { min-height: 100vh; display: flex; flex-direction: column; }
+    .wrap { width: 100%; max-width: 48rem; margin: 0 auto; padding: 0 1.5rem; }
+    header { padding: 1.25rem 0; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-ink); text-decoration: none; font-weight: 600; letter-spacing: -0.025em; }
+    .brand img { width: 1.375rem; height: auto; display: block; }
+    nav { display: flex; align-items: center; gap: 1rem; font-size: var(--text-sm); }
+    nav a { color: var(--color-soft); text-decoration: none; }
+    nav a:hover { color: var(--color-ink); }
+    main { flex: 1; display: flex; align-items: center; padding: 5rem 0 6rem; }
+    .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; max-width: 38rem; }
+    .mark { width: 3.25rem; height: auto; display: block; }
+    h1 { margin: 0; color: var(--color-ink); font-size: var(--text-lg); line-height: 1.35; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+    .lead { margin: 0; color: var(--color-soft); font-size: var(--text-base); line-height: 1.6; max-width: 44ch; text-wrap: pretty; }
+    .download { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: 0.5rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.625rem 1rem; border-radius: 0.5rem; background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); font-weight: 500; text-decoration: none; transition: background .15s ease; }
+    .button:hover { background: #fff; }
+    .button[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+    .meta { color: var(--color-pencil); font-size: var(--text-sm); }
+    .platforms { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: var(--text-sm); color: var(--color-pencil); }
+    .platforms a { color: var(--color-soft); text-decoration: none; }
+    .platforms a:hover { color: var(--color-ink); }
+    .sep { color: var(--color-rule); }
+    footer { padding: 1.5rem 0 2rem; border-top: 1px solid var(--color-rule); color: var(--color-pencil); font-size: var(--text-xs); }
+    footer a { color: var(--color-pencil); text-decoration: underline; text-underline-offset: 2px; }
+    footer a:hover { color: var(--color-soft); }
+    @media (max-width: 30rem) {
+      main { padding: 3rem 0 4rem; }
+      .button { width: 100%; }
+      .download { align-self: stretch; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <img class="banner" src="banner.svg" alt="torrential — Find films and shows. Watch them while they download.">
-    <h1 id="heading">Download torrential</h1>
-    <p id="lead">Find films and shows and watch them while they download.</p>
-    <div class="actions">
-      <a id="primary" class="button" href="https://github.com/ashishk1331/torrential-desktop/releases/latest" aria-disabled="true">Choose your download</a>
-      <span id="meta" class="meta">Checking the latest release…</span>
-    </div>
-    <section class="other" aria-live="polite">
-      <div id="links" class="row"></div>
-      <p class="meta" id="fallback"></p>
-    </section>
-    <footer>torrential is open source. <a href="https://github.com/ashishk1331/torrential-desktop">View the repository</a>.</footer>
-  </main>
+  <div class="page">
+    <header>
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="t-logo.svg" alt="">
+          <span>torrential</span>
+        </a>
+        <nav aria-label="Main">
+          <a href="https://github.com/ashishk1331/torrential-desktop">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="hero">
+          <img class="mark" src="t-logo.svg" alt="">
+          <h1>Find films and shows.<br>Watch them while they download.</h1>
+          <p class="lead">A desktop app for torrential. Search, save, and play while the download continues.</p>
+          <div class="download">
+            <a id="primary" class="button" href="https://github.com/ashishk1331/torrential-desktop/releases/latest" aria-disabled="true">Choose your download</a>
+            <span id="meta" class="meta">Checking the latest release…</span>
+          </div>
+          <div id="platforms" class="platforms" aria-live="polite"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Open source at <a href="https://github.com/ashishk1331/torrential-desktop">ashishk1331/torrential-desktop</a>.
+      </div>
+    </footer>
+  </div>
+
   <script>
     const REPO = "ashishk1331/torrential-desktop";
     const RELEASES = `https://github.com/${REPO}/releases/latest`;
@@ -59,7 +132,7 @@
     }
 
     const OS = detectOS();
-    const NAMES = { windows: "Windows", macos: "macOS (Apple silicon)", linux: "Linux", ios: "iPhone or iPad", android: "Android", unknown: "your computer" };
+    const NAMES = { windows: "Windows", macos: "macOS", linux: "Linux" };
 
     function pickAsset(assets, os) {
       if (os === "windows") return assets.find((a) => /\.exe$/i.test(a.name));
@@ -74,49 +147,53 @@
       return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
     }
 
-    function linkFor(asset, label) {
+    function addLink(parent, asset, label) {
       const a = document.createElement("a");
       a.href = asset ? asset.browser_download_url : RELEASES;
       a.textContent = label || (asset ? asset.name : "All releases");
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      return a;
+      parent.append(a);
     }
 
     function render(release) {
       const assets = release.assets || [];
-      const version = release.tag_name || "latest";
+      const version = release.tag_name || "";
       const chosen = pickAsset(assets, OS);
-      const supported = ["windows", "macos", "linux"].includes(OS);
-      $("heading").textContent = supported ? `Download torrential for ${NAMES[OS]}` : "Download torrential";
-      $("lead").textContent = supported
-        ? "The installer includes the Torrential engine. Your films and downloads stay on your computer."
-        : "Choose the download for your computer.";
-      $("primary").href = chosen ? chosen.browser_download_url : RELEASES;
-      $("primary").textContent = chosen ? `Download for ${NAMES[OS]}` : "Open the latest release";
-      $("primary").removeAttribute("aria-disabled");
+      const button = $("primary");
+      button.href = chosen ? chosen.browser_download_url : RELEASES;
+      button.textContent = chosen ? `Download for ${NAMES[OS]}` : "View the latest release";
+      button.removeAttribute("aria-disabled");
       $("meta").textContent = chosen
-        ? `Version ${version}${chosen.size ? ` · ${size(chosen.size)}` : ""}`
-        : `Version ${version} · pick a platform below`;
-      const links = $("links");
-      links.textContent = "";
+        ? `${version}${chosen.size ? ` · ${size(chosen.size)}` : ""}`
+        : version ? `${version} · pick your platform below` : "Latest release on GitHub";
+
+      const platforms = $("platforms");
+      platforms.textContent = "";
+      const first = chosen ? null : true;
       for (const [os, label] of [["macos", "macOS"], ["windows", "Windows"], ["linux", "Linux"]]) {
         const asset = pickAsset(assets, os);
-        if (asset) links.append(linkFor(asset, label));
+        if (asset && os !== OS) {
+          if (platforms.childElementCount > 0) platforms.append(Object.assign(document.createElement("span"), { className: "sep", textContent: "·" }));
+          addLink(platforms, asset, label);
+        }
       }
-      links.append(linkFor(null, "All files"));
-      $("fallback").textContent = supported ? "" : "Automatic detection did not recognise this system.";
+      if (platforms.childElementCount > 0) platforms.append(Object.assign(document.createElement("span"), { className: "sep", textContent: "·" }));
+      addLink(platforms, null, "All downloads");
     }
 
     fetch(API, { headers: { Accept: "application/vnd.github+json" } })
       .then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
       .then(render)
       .catch(() => {
-        $("primary").href = RELEASES;
-        $("primary").textContent = "Open the latest release";
-        $("primary").removeAttribute("aria-disabled");
-        $("meta").textContent = "Latest releases on GitHub";
-        $("links").append(linkFor(null, "All releases"));
+        const button = $("primary");
+        button.href = RELEASES;
+        button.textContent = "View the latest release";
+        button.removeAttribute("aria-disabled");
+        $("meta").textContent = "Latest release on GitHub";
+        const p = $("platforms");
+        p.textContent = "";
+        addLink(p, null, "All downloads");
       });
   </script>
 </body>
