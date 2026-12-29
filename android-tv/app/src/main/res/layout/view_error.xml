@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/error_screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paper"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="48dp">
+
+    <TextView
+        android:id="@+id/error_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/error_title"
+        android:textColor="@color/ink"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/error_message"
+        android:layout_width="640dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.3"
+        android:textColor="@color/soft"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/error_retry"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_button_primary"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:minHeight="56dp"
+        android:minWidth="160dp"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:text="@string/action_retry"
+        android:textColor="@color/paper"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/error_change_server"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_button_secondary"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:minHeight="56dp"
+        android:minWidth="160dp"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:text="@string/action_change_server"
+        android:textColor="@color/ink"
+        android:textSize="16sp" />
+</LinearLayout>

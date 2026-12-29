@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#14120f</color>
+    <color name="raised">#1d1a16</color>
+    <color name="ink">#f0e9dc</color>
+    <color name="soft">#bdb5a6</color>
+    <color name="pencil">#837c70</color>
+    <color name="rule">#3b3730</color>
+    <color name="action">#a6c79a</color>
+    <color name="error">#e2806e</color>
+    <color name="overlay">#171717</color>
+</resources>

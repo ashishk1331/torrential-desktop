@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Torrential</string>
+    <string name="setup_title">Connect to Torrential</string>
+    <string name="setup_instructions">On the computer running Torrential, open Devices → Add a device. Enter the address shown there.</string>
+    <string name="setup_address_label">Engine address</string>
+    <string name="setup_address_hint">192.168.1.20:47919</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_change_server">Change server</string>
+    <string name="error_title">Can\'t reach Torrential</string>
+    <string name="error_connection">Check that Torrential is running and that Devices → Add a device is open on the computer. Then retry, or change the server address.\n\n%1$s</string>
+    <string name="error_invalid_address">Enter an address like 192.168.1.20:47919 or http://mycomputer.local:47919.</string>
+    <string name="error_webview_title">Update Android System WebView</string>
+    <string name="error_webview_body">Torrential needs Android System WebView %1$d or newer to play video. Update WebView from the Play Store, then retry.</string>
+    <string name="error_external_link">Open that link on a phone or computer.</string>
+    <string name="loading_address">Connecting to %1$s…</string>
+    <string name="preview_address">Will connect to %1$s</string>
+</resources>
