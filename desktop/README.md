@@ -296,3 +296,19 @@ risk but should still be exercised in the checklist above.
 
 Record capability-spike results here as they are gathered per platform
 (startup/attach, codecs, fullscreen, clipboard, tray, signing, clean install).
+
+## Code signing
+
+Follow the signing setup in [`.github/workflows/release.yml`](../.github/workflows/release.yml).
+The release workflow expects these repository secrets:
+
+- macOS: `APPLE_CERTIFICATE` (base64 `.p12`), `APPLE_CERTIFICATE_PASSWORD`,
+  `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` (an app-specific
+  password), and `APPLE_TEAM_ID`.
+- Windows: `WINDOWS_CERTIFICATE` (base64 `.pfx`) and
+  `WINDOWS_CERTIFICATE_PASSWORD`.
+- Updates: `TAURI_SIGNING_PRIVATE_KEY` and
+  `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
+
+The workflow imports the Windows certificate into the runner and sets its
+thumbprint in Tauri's Windows bundle config before building.
