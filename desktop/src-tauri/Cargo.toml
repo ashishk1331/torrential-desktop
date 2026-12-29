@@ -1,6 +1,6 @@
 [package]
 name = "torrential-desktop"
-version = "0.9.3"
+version = "0.9.4"
 description = "The Torrential desktop shell: a native wrapper around the Blood engine and web UI"
 authors = ["Torrential"]
 license = "MIT"

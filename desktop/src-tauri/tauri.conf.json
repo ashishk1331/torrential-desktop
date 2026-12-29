@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "wakko",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "identifier": "dev.torrential.desktop",
   "build": {
     "frontendDist": "../ui"
@@ -16,6 +16,7 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "createUpdaterArtifacts": true,
     "category": "Entertainment",
     "shortDescription": "Find films and shows and watch them while they download",
     "longDescription": "wakko is a desktop app for finding films and shows and watching them while they download. It bundles the Torrential engine and web UI behind a native window.",
@@ -55,7 +56,7 @@
       "endpoints": [
         "https://github.com/ashishk1331/torrential-desktop/releases/latest/download/latest.json"
       ],
-      "pubkey": ""
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ0MzY4NjJDNEE4NjVCQzYKUldUR1c0WktMSVkyMUVNVVhvVUpjU3RRREVCbThvYkhRK2lDMHNGVk5BNGJaWExJcC8vdkV1cGIK"
     }
   }
 }
