@@ -10,6 +10,7 @@ Writes:
   desktop/src-tauri/icons/128x128@2x.png            (256x256)
   desktop/src-tauri/icons/icon.ico                  (16/32/48/64/128/256)
   desktop/src-tauri/icons/icon.icns                 (ic07..ic14 PNG chunks)
+  desktop/src-tauri/icons/tray.rgba                 (transparent tray mark, raw RGBA)
 
 Requires Pillow only. Run from anywhere:
   python3 desktop/scripts/make-icons.py
@@ -97,6 +98,30 @@ def render(size: int) -> Image.Image:
     return image.resize((size, size), Image.Resampling.LANCZOS)
 
 
+def render_tray(size: int) -> Image.Image:
+    supersample = 4
+    canvas = size * supersample
+    margin = canvas * 0.03
+    factor = (canvas - 2 * margin) / LOGO_VIEW_W
+    image = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+
+    def rect(x0: float, y0: float, x1: float, y1: float, color: tuple[int, int, int, int]) -> None:
+        left = margin + x0 * factor
+        top = margin + y0 * factor
+        right = margin + x1 * factor
+        bottom = margin + y1 * factor
+        draw.rounded_rectangle([left, top, right, bottom], radius=1.5 * factor, fill=color)
+
+    ink = hex_to_rgb(INK) + (255,)
+    clear = (0, 0, 0, 0)
+    rect(0, 0, 31.75, 20.1, ink)
+    rect(10.575, 20.1, 21.175, 30.7, ink)
+    rect(1.6, 1.6, 30.15, 9.55, clear)
+    rect(10.575, 9.55, 21.175, 20.1, clear)
+    return image.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def save_png(image: Image.Image, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     image.save(path, format="PNG")
@@ -133,6 +158,7 @@ def main() -> None:
     save_png(images[32], ICON_DIR / "32x32.png")
     save_png(images[128], ICON_DIR / "128x128.png")
     save_png(images[256], ICON_DIR / "128x128@2x.png")
+    (ICON_DIR / "tray.rgba").write_bytes(render_tray(64).tobytes())
     images[256].save(ICON_DIR / "icon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
     build_icns(ICON_DIR / "icon.icns", images)
     print(f"wrote {SVG_PATH}, {ICON_DIR / 'icon.png'}, icon.ico, icon.icns")

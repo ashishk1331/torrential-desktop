@@ -120,9 +120,8 @@ fn build_tray(app: &App) -> tauri::Result<()> {
                 crate::window::show_main(tray.app_handle());
             }
         });
-    if let Some(icon) = app.default_window_icon() {
-        builder = builder.icon(icon.clone());
-    }
+    const TRAY_ICON: &[u8] = include_bytes!("../icons/tray.rgba");
+    builder = builder.icon(tauri::image::Image::new_owned(TRAY_ICON.to_vec(), 64, 64));
     #[cfg(target_os = "macos")]
     {
         builder = builder.icon_as_template(true);
