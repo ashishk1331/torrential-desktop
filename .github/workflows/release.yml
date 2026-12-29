@@ -16,10 +16,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: macos-14
-            target: aarch64-apple-darwin
-            bundles: app,dmg
-            stage: unix
           - platform: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
             bundles: deb,appimage
@@ -65,7 +61,7 @@ jobs:
         run: desktop/scripts/stage-engine.ps1
 
       - name: Import Windows certificate
-        if: matrix.platform == 'windows-latest'
+        if: matrix.platform == 'windows-latest' && env.WINDOWS_CERTIFICATE != ''
         shell: pwsh
         env:
           WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
