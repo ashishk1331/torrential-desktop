@@ -47,18 +47,12 @@ jobs:
 
       - name: Stage engine sidecar (Unix)
         if: matrix.stage == 'unix'
-        env:
-          TORRENTIAL_REPO: ashishk1331/torrential
-          TORRENTIAL_TAG: v0.9.4
-        run: desktop/scripts/stage-engine.sh
+        run: desktop/scripts/stage-engine.sh desktop/engine/torrential-x86_64-unknown-linux-musl.tar.gz
 
       - name: Stage engine sidecar (Windows)
         if: matrix.stage == 'powershell'
         shell: pwsh
-        env:
-          TORRENTIAL_REPO: ashishk1331/torrential
-          TORRENTIAL_TAG: v0.9.4
-        run: desktop/scripts/stage-engine.ps1
+        run: desktop/scripts/stage-engine.ps1 -Archive desktop/engine/torrential-x86_64-pc-windows-msvc.zip
 
       - name: Import Windows certificate
         if: matrix.platform == 'windows-latest' && env.WINDOWS_CERTIFICATE != ''
