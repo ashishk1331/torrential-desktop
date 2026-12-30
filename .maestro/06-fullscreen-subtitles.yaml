@@ -1,0 +1,15 @@
+appId: dev.torrential.tv
+name: Subtitles, player settings and fullscreen
+---
+- runFlow: lib/watch.yaml
+- tapOn: "Subtitles \(C turns them on or off\)"
+- takeScreenshot: subtitles
+- back
+- tapOn: "Settings"
+- takeScreenshot: settings
+- back
+- tapOn: "Fullscreen \(F\)"
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: fullscreen
+- back
+- assertVisible: "Play \(Space\)"

@@ -427,6 +427,7 @@ class MainActivity : ComponentActivity() {
             keyCode == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD ||
             keyCode == KeyEvent.KEYCODE_MEDIA_REWIND
 
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (errorView.visibility == View.VISIBLE || setupView.visibility == View.VISIBLE) {
             return super.dispatchKeyEvent(event)

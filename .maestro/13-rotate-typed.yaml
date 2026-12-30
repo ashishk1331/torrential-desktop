@@ -1,0 +1,15 @@
+appId: dev.torrential.tv
+name: Rotating with typed text keeps the text
+---
+- runFlow:
+    when: { visible: { id: "address_input" } }
+    file: lib/connect.yaml
+    env: { ADDRESS: "${ENGINE}" }
+- extendedWaitUntil: { visible: "Search films and shows", timeout: 20000 }
+- tapOn: "Search films and shows"
+- inputText: "night"
+- hideKeyboard
+- setOrientation: LANDSCAPE
+- assertVisible: "night"
+- setOrientation: PORTRAIT
+- assertVisible: "night"

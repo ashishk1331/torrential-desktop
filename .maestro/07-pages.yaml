@@ -1,0 +1,19 @@
+appId: dev.torrential.tv
+name: Every page opens
+---
+- runFlow:
+    when: { visible: { id: "address_input" } }
+    file: lib/connect.yaml
+    env: { ADDRESS: "${ENGINE}" }
+- extendedWaitUntil: { visible: "Downloads", timeout: 20000 }
+- tapOn: "Downloads"
+- extendedWaitUntil: { visible: "Watch|.*[Nn]othing.*|.*download.*", timeout: 10000 }
+# Engines before 0.9.4 have no Settings page.
+- runFlow:
+    when: { visible: "Settings" }
+    commands:
+      - tapOn: "Settings"
+      - extendedWaitUntil: { visible: ".*TMDB.*", timeout: 10000 }
+      - takeScreenshot: settings
+- tapOn: "Search"
+- extendedWaitUntil: { visible: "Search for a film.*", timeout: 10000 }

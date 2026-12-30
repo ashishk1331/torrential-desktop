@@ -1,0 +1,13 @@
+appId: dev.torrential.tv
+name: Find a film and open its page (needs KEEP=1 after pairing)
+---
+- extendedWaitUntil: { visible: "Downloads", timeout: 20000 }
+- tapOn: "Search films and shows"
+- inputText: ${FILM}
+- hideKeyboard
+- extendedWaitUntil: { visible: "${FILM}, .*", timeout: 20000 }
+- takeScreenshot: results
+- tapOn: "${FILM}, .*"
+- extendedWaitUntil: { visible: "[0-9]+m", timeout: 25000 }
+- scrollUntilVisible: { element: "Play|Resume.*", direction: DOWN, timeout: 15000 }
+- takeScreenshot: title

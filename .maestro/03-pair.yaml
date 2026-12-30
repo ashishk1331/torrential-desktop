@@ -1,0 +1,10 @@
+appId: dev.torrential.tv
+name: Pair with an engine on the network
+---
+- runFlow: { file: lib/connect.yaml, env: { ADDRESS: "${ENGINE}" } }
+- extendedWaitUntil: { visible: "Pair", timeout: 20000 }
+- inputText: ${CODE}
+- pressKey: Enter
+- extendedWaitUntil: { notVisible: "Pair", timeout: 15000 }
+- extendedWaitUntil: { visible: ".*(Search|Films|films).*", timeout: 15000 }
+- takeScreenshot: home

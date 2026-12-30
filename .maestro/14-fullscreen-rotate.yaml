@@ -1,0 +1,11 @@
+appId: dev.torrential.tv
+name: Entering and leaving fullscreen survives rotation
+---
+- runFlow: lib/watch.yaml
+- tapOn: "Fullscreen \\(F\\)"
+- waitForAnimationToEnd: { timeout: 2000 }
+- setOrientation: PORTRAIT
+- back
+- extendedWaitUntil: { visible: "Play \\(Space\\)", timeout: 8000 }
+- setOrientation: LANDSCAPE
+- extendedWaitUntil: { visible: "Play \\(Space\\)", timeout: 8000 }

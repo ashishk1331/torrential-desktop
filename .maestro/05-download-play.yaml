@@ -1,0 +1,11 @@
+appId: dev.torrential.tv
+name: Play a finished download, pause, seek, and leave
+---
+- runFlow: lib/watch.yaml
+- tapOn: "Seek"
+# Its time is not readable either: the screenshot should say about 7:20.
+- takeScreenshot: middle
+- tapOn: "Play \\(Space\\)"
+- extendedWaitUntil: { notVisible: "Play \\(Space\\)", timeout: 10000 }
+- back
+- extendedWaitUntil: { visible: "Watch", timeout: 10000 }
