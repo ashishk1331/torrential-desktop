@@ -61,6 +61,13 @@ class ConnectionTest {
     fun tvUrlAppendsTvMode() {
         val origin = normalize("mycomputer.local:47919")
         assertEquals("http://mycomputer.local:47919/?tv=on", origin.tvUrl())
+        assertEquals("http://mycomputer.local:47919/?tv=on", origin.url(true))
+    }
+
+    @Test
+    fun phoneAndTabletUrlClearsRememberedTvMode() {
+        val origin = normalize("mycomputer.local:47919")
+        assertEquals("http://mycomputer.local:47919/?tv=auto", origin.url(false))
     }
 
     @Test

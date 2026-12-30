@@ -5,6 +5,20 @@ import java.util.Locale
 
 const val DEFAULT_ENGINE_PORT = 47919
 
+enum class DeviceClass { Tv, Phone, Tablet }
+
+/** Which shell sits on this device, from its UI mode, leanback feature and smallest width. */
+object ScreenKind {
+    const val UI_MODE_TV = 4
+
+    fun of(uiModeType: Int, hasLeanback: Boolean, smallestScreenWidthDp: Int): DeviceClass =
+        when {
+            uiModeType == UI_MODE_TV || hasLeanback -> DeviceClass.Tv
+            smallestScreenWidthDp >= 600 -> DeviceClass.Tablet
+            else -> DeviceClass.Phone
+        }
+}
+
 data class EngineOrigin(
     val scheme: String,
     val host: String,
@@ -16,7 +30,9 @@ data class EngineOrigin(
             return "$scheme://$renderedHost:$port"
         }
 
-    fun tvUrl(): String = "$origin/?tv=on"
+    fun url(tv: Boolean): String = "$origin/?tv=" + if (tv) "on" else "auto"
+
+    fun tvUrl(): String = url(true)
 
     val isHttps: Boolean
         get() = scheme == "https"

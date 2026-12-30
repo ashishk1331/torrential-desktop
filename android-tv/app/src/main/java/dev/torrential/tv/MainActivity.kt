@@ -1,7 +1,12 @@
 package dev.torrential.tv
 
 import android.annotation.SuppressLint
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Color
+import android.app.UiModeManager
+import android.content.Context
 import android.net.http.SslError
 import android.os.Bundle
 import android.view.KeyEvent
@@ -42,6 +47,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var errorChangeServer: Button
     private lateinit var setupScreen: SetupScreen
 
+    private var isTv: Boolean = false
     private var webView: WebView? = null
     private var currentOrigin: EngineOrigin? = null
     private var fullscreenView: View? = null
@@ -65,6 +71,17 @@ class MainActivity : ComponentActivity() {
         errorMessage = findViewById(R.id.error_message)
         errorRetry = findViewById(R.id.error_retry)
         errorChangeServer = findViewById(R.id.error_change_server)
+
+        isTv = ScreenKind.of(
+            (getSystemService(Context.UI_MODE_SERVICE) as UiModeManager).currentModeType,
+            packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK),
+            resources.configuration.smallestScreenWidthDp,
+        ) == DeviceClass.Tv
+        requestedOrientation = if (isTv) {
+            ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+        } else {
+            ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
 
         setupScreen = SetupScreen(setupView) { origin -> connect(origin) }
         errorRetry.setOnClickListener { retryFromError() }
@@ -99,7 +116,7 @@ class MainActivity : ComponentActivity() {
         val view = ensureWebView() ?: return
         view.visibility = View.VISIBLE
         view.requestFocus()
-        view.loadUrl(origin.tvUrl())
+        view.loadUrl(origin.url(isTv))
     }
 
     private fun retryFromError() {
