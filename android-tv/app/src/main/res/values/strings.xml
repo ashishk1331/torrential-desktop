@@ -14,6 +14,5 @@
     <string name="error_webview_title">Update Android System WebView</string>
     <string name="error_webview_body">Torrential needs Android System WebView %1$d or newer to play video. Update WebView from the Play Store, then retry.</string>
     <string name="error_external_link">Open that link on a phone or computer.</string>
-    <string name="loading_address">Connecting to %1$s…</string>
     <string name="preview_address">Will connect to %1$s</string>
 </resources>

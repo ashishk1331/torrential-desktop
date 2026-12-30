@@ -22,6 +22,7 @@ import android.webkit.WebViewClient
 import android.webkit.WebViewDatabase
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
@@ -29,15 +30,14 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewCompat
-import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     private lateinit var root: FrameLayout
     private lateinit var webContainer: FrameLayout
     private lateinit var setupView: View
     private lateinit var errorView: View
-    private lateinit var errorTitle: View
-    private lateinit var errorMessage: View
+    private lateinit var errorTitle: TextView
+    private lateinit var errorMessage: TextView
     private lateinit var errorRetry: Button
     private lateinit var errorChangeServer: Button
     private lateinit var setupScreen: SetupScreen
@@ -167,8 +167,6 @@ class MainActivity : ComponentActivity() {
             domStorageEnabled = true
             allowFileAccess = false
             allowContentAccess = false
-            allowFileAccessFromFileURLs = false
-            allowUniversalAccessFromFileURLs = false
             javaScriptCanOpenWindowsAutomatically = false
             setSupportMultipleWindows(false)
             builtInZoomControls = false
@@ -217,6 +215,7 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun onPageFinished(view: WebView, url: String?) {
+            CookieManager.getInstance().flush()
             if (errorView.visibility != View.VISIBLE) {
                 view.requestFocus()
             }
@@ -310,8 +309,8 @@ class MainActivity : ComponentActivity() {
         setupScreen.hide()
         webContainer.visibility = View.GONE
         errorView.visibility = View.VISIBLE
-        (errorTitle as android.widget.TextView).text = title
-        (errorMessage as android.widget.TextView).text = message
+        errorTitle.text = title
+        errorMessage.text = message
         errorRetry.requestFocus()
     }
 

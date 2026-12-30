@@ -57,7 +57,8 @@ TMDB ready out of the box.
   - `ui/` — local splash and boot-error page
   - `scripts/` — engine staging and version-check scripts
   - `README.md` — build, dev, and verification guide
-- `docs/` — GitHub Pages site, banner, and implementation plans
+- `android-tv/` — Android TV / Google TV WebView shell (see `android-tv/README.md`)
+- `docs/` — GitHub Pages site, banner, implementation plans, and Android TV privacy policy
 - `DESIGN.md` — design system
 
 ## Building from source
@@ -92,3 +93,10 @@ contains:
 - Linux x64 `.deb` and `.AppImage`
 
 Pushing a new tag publishes the release and its platform assets.
+
+## Android TV
+
+The Android TV client lives in `android-tv/` and pairs with a Torrential engine
+running on another machine. See [`android-tv/README.md`](android-tv/README.md),
+[`docs/android-tv-plan.md`](docs/android-tv-plan.md), and
+[`docs/android-tv-privacy.md`](docs/android-tv-privacy.md).
