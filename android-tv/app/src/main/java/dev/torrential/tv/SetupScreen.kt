@@ -1,11 +1,26 @@
 package dev.torrential.tv
 
+import android.content.Context
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.AttributeSet
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+
+class FormColumn @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+) : LinearLayout(context, attrs) {
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val limit = (560f * resources.displayMetrics.density).toInt()
+        val available = MeasureSpec.getSize(widthMeasureSpec)
+        val width = minOf(limit, available)
+        super.onMeasure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), heightMeasureSpec)
+    }
+}
 
 class SetupScreen(
     private val root: View,
