@@ -3,8 +3,11 @@
     <style name="Theme.TorrentialTv" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/paper</item>
         <item name="android:colorAccent">@color/action</item>
-        <item name="android:windowFullscreen">true</item>
         <item name="android:fontFamily">sans</item>
         <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>

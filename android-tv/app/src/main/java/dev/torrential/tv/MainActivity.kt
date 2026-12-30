@@ -24,6 +24,7 @@ import android.webkit.WebSettings
 import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.JavascriptInterface
 import android.webkit.WebViewDatabase
 import android.widget.Button
 import android.widget.FrameLayout
@@ -32,6 +33,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.WindowCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewCompat
@@ -53,6 +55,7 @@ class MainActivity : ComponentActivity() {
     private var fullscreenView: View? = null
     private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
     private var fullscreenContainer: FrameLayout? = null
+    private var playing: Boolean = false
 
     private val prefs by lazy { getSharedPreferences(PREFS_NAME, MODE_PRIVATE) }
 
@@ -60,10 +63,26 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         window.setBackgroundDrawableResource(R.color.paper)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        applyImmersiveMode()
+        window.attributes = window.attributes.apply {
+            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        }
 
         root = findViewById(R.id.root)
+        root.setBackgroundResource(R.color.paper)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+            if (fullscreenView != null) {
+                view.setPadding(0, 0, 0, 0)
+                insets
+            } else {
+                val bars = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() or
+                        WindowInsetsCompat.Type.displayCutout() or
+                        WindowInsetsCompat.Type.ime(),
+                )
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+                WindowInsetsCompat.CONSUMED
+            }
+        }
         webContainer = findViewById(R.id.webview_container)
         setupView = findViewById(R.id.setup_screen)
         errorView = findViewById(R.id.error_screen)
@@ -82,6 +101,7 @@ class MainActivity : ComponentActivity() {
         } else {
             ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
+        applyWindowMode()
 
         setupScreen = SetupScreen(setupView) { origin -> connect(origin) }
         errorRetry.setOnClickListener { retryFromError() }
@@ -204,6 +224,7 @@ class MainActivity : ComponentActivity() {
             WebView.setWebContentsDebuggingEnabled(true)
         }
 
+        view.addJavascriptInterface(PageHost(), "TorrentialHost")
         webContainer.removeAllViews()
         webContainer.addView(view)
         webView = view
@@ -233,6 +254,8 @@ class MainActivity : ComponentActivity() {
 
         override fun onPageFinished(view: WebView, url: String?) {
             CookieManager.getInstance().flush()
+            hookPlayback(view)
+            passCutout(view)
             if (errorView.visibility != View.VISIBLE) {
                 view.requestFocus()
             }
@@ -287,7 +310,10 @@ class MainActivity : ComponentActivity() {
             container.addView(view)
             root.addView(container)
             fullscreenContainer = container
-            applyImmersiveMode()
+            playing = true
+            updateKeepScreenOn()
+            applyWindowMode()
+            chooseFullscreenOrientation()
         }
 
         override fun onHideCustomView() {
@@ -303,7 +329,8 @@ class MainActivity : ComponentActivity() {
         fullscreenView = null
         root.removeView(container)
         callback?.onCustomViewHidden()
-        applyImmersiveMode()
+        restoreOrientation()
+        applyWindowMode()
         webView?.requestFocus()
     }
 
@@ -393,30 +420,40 @@ class MainActivity : ComponentActivity() {
     private fun jsString(value: String): String =
         "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
+    private fun isMediaKey(keyCode: Int): Boolean =
+        keyCode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE ||
+            keyCode == KeyEvent.KEYCODE_MEDIA_PLAY ||
+            keyCode == KeyEvent.KEYCODE_MEDIA_PAUSE ||
+            keyCode == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD ||
+            keyCode == KeyEvent.KEYCODE_MEDIA_REWIND
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (errorView.visibility == View.VISIBLE || setupView.visibility == View.VISIBLE) {
+            return super.dispatchKeyEvent(event)
+        }
+        if (isMediaKey(event.keyCode)) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                when (event.keyCode) {
+                    KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+                    KeyEvent.KEYCODE_MEDIA_PLAY,
+                    KeyEvent.KEYCODE_MEDIA_PAUSE,
+                    -> dispatchDomKey(" ", "Space", 32)
+                    KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> dispatchDomKey("ArrowRight", "ArrowRight", 39)
+                    KeyEvent.KEYCODE_MEDIA_REWIND -> dispatchDomKey("ArrowLeft", "ArrowLeft", 37)
+                }
+            }
+            return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (errorView.visibility == View.VISIBLE || setupView.visibility == View.VISIBLE) {
             return super.onKeyDown(keyCode, event)
         }
-        when (keyCode) {
-            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
-            KeyEvent.KEYCODE_MEDIA_PLAY,
-            KeyEvent.KEYCODE_MEDIA_PAUSE,
-            -> {
-                dispatchDomKey(" ", "Space", 32)
-                return true
-            }
-            KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> {
-                dispatchDomKey("ArrowRight", "ArrowRight", 39)
-                return true
-            }
-            KeyEvent.KEYCODE_MEDIA_REWIND -> {
-                dispatchDomKey("ArrowLeft", "ArrowLeft", 37)
-                return true
-            }
-            KeyEvent.KEYCODE_MENU -> {
-                changeServer()
-                return true
-            }
+        if (keyCode == KeyEvent.KEYCODE_MENU) {
+            changeServer()
+            return true
         }
         return super.onKeyDown(keyCode, event)
     }
@@ -425,15 +462,7 @@ class MainActivity : ComponentActivity() {
         if (errorView.visibility == View.VISIBLE || setupView.visibility == View.VISIBLE) {
             return super.onKeyUp(keyCode, event)
         }
-        when (keyCode) {
-            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
-            KeyEvent.KEYCODE_MEDIA_PLAY,
-            KeyEvent.KEYCODE_MEDIA_PAUSE,
-            KeyEvent.KEYCODE_MEDIA_FAST_FORWARD,
-            KeyEvent.KEYCODE_MEDIA_REWIND,
-            KeyEvent.KEYCODE_MENU,
-            -> return true
-        }
+        if (keyCode == KeyEvent.KEYCODE_MENU) return true
         return super.onKeyUp(keyCode, event)
     }
 
@@ -444,7 +473,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) applyImmersiveMode()
+        if (hasFocus) applyWindowMode()
     }
 
     override fun onDestroy() {
@@ -457,11 +486,109 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
-    private fun applyImmersiveMode() {
+    private fun applyWindowMode() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         val controller = WindowInsetsControllerCompat(window, window.decorView)
-        controller.hide(WindowInsetsCompat.Type.systemBars())
-        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        if (fullscreenView != null) {
+            controller.hide(WindowInsetsCompat.Type.systemBars())
+            controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller.isAppearanceLightStatusBars = false
+            controller.isAppearanceLightNavigationBars = false
+        } else {
+            controller.show(WindowInsetsCompat.Type.systemBars())
+            controller.isAppearanceLightStatusBars = true
+            controller.isAppearanceLightNavigationBars = true
+        }
+        ViewCompat.requestApplyInsets(root)
+        passCutout(webView)
+    }
+
+    private fun chooseFullscreenOrientation() {
+        if (isTv) {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            return
+        }
+        val view = webView ?: return
+        view.evaluateJavascript(
+            "(function(){var v=document.querySelector('video');return v&&v.videoWidth&&v.videoHeight?(v.videoWidth+'x'+v.videoHeight):'';})()"
+        ) { raw ->
+            val size = raw?.trim('"').orEmpty()
+            val parts = size.split('x')
+            val wide = parts.size == 2 &&
+                (parts[0].toIntOrNull() ?: 0) >= (parts[1].toIntOrNull() ?: 0)
+            requestedOrientation = if (wide) {
+                ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            } else {
+                ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+            }
+        }
+    }
+
+    private fun restoreOrientation() {
+        if (isTv) {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+        } else {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+
+    private fun updateKeepScreenOn() {
+        if (playing) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
+    private fun hookPlayback(view: WebView) {
+        view.evaluateJavascript(
+            """
+            (function(){
+              if (window.__torrentialPlaybackHooked) return;
+              window.__torrentialPlaybackHooked = true;
+              function update() {
+                var v = document.querySelector('video');
+                window.TorrentialHost.setPlaying(!!v && !v.paused && !v.ended);
+              }
+              document.addEventListener('play', update, true);
+              document.addEventListener('pause', update, true);
+              document.addEventListener('ended', update, true);
+              document.addEventListener('emptied', update, true);
+              update();
+            })();
+            """.trimIndent(),
+            null,
+        )
+    }
+
+    private fun passCutout(view: WebView?) {
+        if (view == null) return
+        val insets = ViewCompat.getRootWindowInsets(root) ?: return
+        val cutout = insets.displayCutout ?: return
+        val left = cutout.safeInsetLeft
+        val top = cutout.safeInsetTop
+        val right = cutout.safeInsetRight
+        val bottom = cutout.safeInsetBottom
+        val script = """
+            (function(){
+              var s = document.documentElement.style;
+              s.setProperty('--edge-left', 'max(12px, ${left}px)');
+              s.setProperty('--edge-top', 'max(12px, ${top}px)');
+              s.setProperty('--edge-right', 'max(12px, ${right}px)');
+              s.setProperty('--edge-bottom', 'max(12px, ${bottom}px)');
+            })();
+        """.trimIndent()
+        view.evaluateJavascript(script, null)
+    }
+
+    private inner class PageHost {
+        @JavascriptInterface
+        fun setPlaying(value: Boolean) {
+            runOnUiThread {
+                playing = value
+                updateKeepScreenOn()
+            }
+        }
     }
 
     companion object {
