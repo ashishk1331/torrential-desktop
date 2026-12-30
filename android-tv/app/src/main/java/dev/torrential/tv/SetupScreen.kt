@@ -15,7 +15,9 @@ class FormColumn @JvmOverloads constructor(
     attrs: AttributeSet? = null,
 ) : LinearLayout(context, attrs) {
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val limit = (560f * resources.displayMetrics.density).toInt()
+        val tv = (context.getSystemService(Context.UI_MODE_SERVICE) as? android.app.UiModeManager)
+            ?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION
+        val limit = ((if (tv) 720f else 560f) * resources.displayMetrics.density).toInt()
         val available = MeasureSpec.getSize(widthMeasureSpec)
         val width = minOf(limit, available)
         super.onMeasure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), heightMeasureSpec)

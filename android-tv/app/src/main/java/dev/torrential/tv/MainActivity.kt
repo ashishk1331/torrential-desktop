@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
         root = findViewById(R.id.root)
         root.setBackgroundResource(R.color.paper)
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
-            if (fullscreenView != null) {
+            if (fullscreenView != null || isTv) {
                 view.setPadding(0, 0, 0, 0)
                 insets
             } else {
@@ -100,6 +100,11 @@ class MainActivity : ComponentActivity() {
             ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         } else {
             ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+        if (isTv) {
+            val pad = (48 * resources.displayMetrics.density).toInt()
+            setupView.setPadding(pad, pad, pad, pad)
+            errorView.setPadding(pad, pad, pad, pad)
         }
         applyWindowMode()
 
@@ -490,16 +495,14 @@ class MainActivity : ComponentActivity() {
     private fun applyWindowMode() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         val controller = WindowInsetsControllerCompat(window, window.decorView)
-        if (fullscreenView != null) {
+        if (fullscreenView != null || isTv) {
             controller.hide(WindowInsetsCompat.Type.systemBars())
             controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            controller.isAppearanceLightStatusBars = false
-            controller.isAppearanceLightNavigationBars = false
         } else {
             controller.show(WindowInsetsCompat.Type.systemBars())
-            controller.isAppearanceLightStatusBars = true
-            controller.isAppearanceLightNavigationBars = true
         }
+        controller.isAppearanceLightStatusBars = false
+        controller.isAppearanceLightNavigationBars = false
         ViewCompat.requestApplyInsets(root)
         passCutout(webView)
     }
@@ -564,6 +567,13 @@ class MainActivity : ComponentActivity() {
 
     private fun passCutout(view: WebView?) {
         if (view == null) return
+        if (fullscreenView == null) {
+            view.evaluateJavascript(
+                "(function(){var s=document.documentElement.style;s.removeProperty('--edge-left');s.removeProperty('--edge-top');s.removeProperty('--edge-right');s.removeProperty('--edge-bottom');})();",
+                null,
+            )
+            return
+        }
         val insets = ViewCompat.getRootWindowInsets(root) ?: return
         val cutout = insets.displayCutout ?: return
         val left = cutout.safeInsetLeft

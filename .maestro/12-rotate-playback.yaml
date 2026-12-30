@@ -1,9 +1,11 @@
 appId: dev.torrential.tv
-name: Rotating during playback keeps the video and controls
+name: Rotating during playback keeps the video playing
 ---
 - runFlow: lib/watch.yaml
+- tapOn: "Play \\(Space\\)"
 - setOrientation: LANDSCAPE
-- extendedWaitUntil: { visible: "Play \\(Space\\)", timeout: 8000 }
+- tapOn: { point: "50%,50%" }
+- extendedWaitUntil: { visible: "Pause \\(Space\\)", timeout: 8000 }
 - setOrientation: PORTRAIT
-- extendedWaitUntil: { visible: "Play \\(Space\\)", timeout: 8000 }
+- extendedWaitUntil: { visible: "Pause \\(Space\\)", timeout: 8000 }
 - takeScreenshot: rotated-playing
