@@ -1,11 +1,12 @@
-appId: dev.torrential.tv
+appId: dev.torrential.app
 name: Play a finished download, pause, seek, and leave
 ---
 - runFlow: lib/watch.yaml
-- tapOn: "Seek"
-# Its time is not readable either: the screenshot should say about 7:20.
+# Maestro cannot read the name of the seek bar.
+- tapOn: { point: "19%,86%" }
+# Its time is not readable either: the screenshot should say about the middle.
 - takeScreenshot: middle
-- tapOn: "Play \\(Space\\)"
-- extendedWaitUntil: { notVisible: "Play \\(Space\\)", timeout: 10000 }
+- tapOn: 'Play \(Space\)'
+- extendedWaitUntil: { notVisible: 'Play \(Space\)', timeout: 10000 }
 - back
 - extendedWaitUntil: { visible: "Watch", timeout: 10000 }

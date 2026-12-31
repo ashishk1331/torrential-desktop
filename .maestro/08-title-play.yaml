@@ -1,14 +1,12 @@
-appId: dev.torrential.tv
-name: Pair, find a film, and play it from another computer
+appId: dev.torrential.app
+name: Find a film and play it from the web page
 ---
-- runFlow:
-    when: { visible: { id: "address_input" } }
-    file: 03-pair.yaml
 - runFlow: 04-search.yaml
 - tapOn: "Play|Resume.*"
 # Finding sources and the first pieces takes a while. Pausing shows the controls, which prove that a video is loaded.
-- extendedWaitUntil: { notVisible: "Reading the video|Finding.*|Getting ready to play|Play on TV", timeout: 90000 }
+- extendedWaitUntil: { notVisible: "Reading the video|Finding.*|Getting ready to play", timeout: 90000 }
 - waitForAnimationToEnd: { timeout: 5000 }
-- pressKey: Remote Dpad Center
-- extendedWaitUntil: { visible: "Play \\(Space\\)", timeout: 8000 }
+- tapOn: { point: "50%,30%" }
+- tapOn: 'Pause \(Space\)'
+- extendedWaitUntil: { visible: 'Play \(Space\)', timeout: 8000 }
 - takeScreenshot: playing

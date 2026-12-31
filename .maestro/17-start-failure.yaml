@@ -1,0 +1,8 @@
+appId: dev.torrential.app
+name: A failed engine start shows the reason and Try again
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: "Try again", timeout: 25000 }
+- assertVisible: "Torrential could not start its engine."
+- takeScreenshot: engine-failure

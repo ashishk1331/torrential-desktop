@@ -1,9 +1,0 @@
-appId: dev.torrential.tv
----
-- tapOn: { id: "address_input" }
-- eraseText: 60
-- inputText: ${ADDRESS}
-- hideKeyboard
-- assertVisible: "Will connect to .*"
-- tapOn: { id: "connect_button" }
-- pressKey: Enter

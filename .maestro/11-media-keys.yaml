@@ -1,6 +1,6 @@
-appId: dev.torrential.tv
+appId: dev.torrential.app
 name: The remote's play and pause key works in the player
 ---
 - runFlow: lib/watch.yaml
 - pressKey: Remote Media Play Pause
-- extendedWaitUntil: { notVisible: "Play \\(Space\\)", timeout: 5000 }
+- extendedWaitUntil: { notVisible: 'Play \(Space\)', timeout: 5000 }

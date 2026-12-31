@@ -1,15 +1,12 @@
-appId: dev.torrential.tv
+appId: dev.torrential.app
 name: Rotating with typed text keeps the text
 ---
-- runFlow:
-    when: { visible: { id: "address_input" } }
-    file: lib/connect.yaml
-    env: { ADDRESS: "${ENGINE}" }
-- extendedWaitUntil: { visible: "Search films and shows", timeout: 20000 }
-- tapOn: "Search films and shows"
+- extendedWaitUntil: { visible: "Downloads", timeout: 20000 }
+# The label of the empty box is not readable for Maestro.
+- tapOn: { point: "50%,14%" }
 - inputText: "night"
 - hideKeyboard
-- setOrientation: LANDSCAPE
+- setOrientation: LANDSCAPE_LEFT
 - assertVisible: "night"
 - setOrientation: PORTRAIT
 - assertVisible: "night"

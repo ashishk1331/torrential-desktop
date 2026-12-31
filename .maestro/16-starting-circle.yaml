@@ -1,0 +1,8 @@
+appId: dev.torrential.app
+name: The starting circle disappears once the engine answers
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: "Search", timeout: 15000 }
+- extendedWaitUntil: { notVisible: "Starting Torrential", timeout: 20000 }
+- takeScreenshot: ready-search

@@ -1,0 +1,19 @@
+appId: dev.torrential.app
+name: The app has Search, Bookmarks, Downloads and Settings tabs and no cast
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: "Search", timeout: 15000 }
+- assertNotVisible: "Devices"
+- assertNotVisible: "Play on TV"
+- tapOn: "Bookmarks"
+- extendedWaitUntil: { visible: "Nothing is bookmarked yet.*", timeout: 10000 }
+- tapOn: "Downloads"
+- extendedWaitUntil: { visible: "Watch|.*[Nn]othing.*|.*download.*", timeout: 10000 }
+- assertNotVisible: "Play on TV"
+- tapOn: "Settings"
+- extendedWaitUntil: { visible: ".*TMDB.*", timeout: 10000 }
+- tapOn: "Search"
+- extendedWaitUntil: { notVisible: ".*TMDB.*", timeout: 10000 }
+- assertVisible: "Search"
+- takeScreenshot: four-tabs-search

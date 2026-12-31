@@ -1,8 +1,0 @@
-appId: dev.torrential.tv
-name: An engine that is off shows an error and a way back
----
-- runFlow: { file: lib/connect.yaml, env: { ADDRESS: "127.0.0.1:9" } }
-- extendedWaitUntil: { visible: { id: "error_retry" }, timeout: 15000 }
-- tapOn: { id: "error_change_server" }
-- pressKey: Enter
-- assertVisible: { id: "address_input" }

@@ -1,0 +1,58 @@
+name: Android Release
+
+# The APK on the releases page is built and tested on a real phone, so a tag starts nothing here.
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Use the runner's Android SDK
+        run: echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check signing secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TORRENTIAL_ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.TORRENTIAL_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.TORRENTIAL_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.TORRENTIAL_ANDROID_KEY_PASSWORD }}
+        run: |
+          missing=0
+          for name in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              case "$name" in
+                KEYSTORE_BASE64) secret="TORRENTIAL_ANDROID_KEYSTORE_BASE64" ;;
+                STORE_PASSWORD) secret="TORRENTIAL_ANDROID_KEYSTORE_PASSWORD" ;;
+                KEY_ALIAS) secret="TORRENTIAL_ANDROID_KEY_ALIAS" ;;
+                *) secret="TORRENTIAL_ANDROID_KEY_PASSWORD" ;;
+              esac
+              echo "::error::Missing required signing secret: $secret"
+              missing=1
+            fi
+          done
+          exit $missing
+      - name: Build signed release bundle
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TORRENTIAL_ANDROID_KEYSTORE_BASE64 }}
+          TORRENTIAL_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.TORRENTIAL_ANDROID_KEYSTORE_PASSWORD }}
+          TORRENTIAL_ANDROID_KEY_ALIAS: ${{ secrets.TORRENTIAL_ANDROID_KEY_ALIAS }}
+          TORRENTIAL_ANDROID_KEY_PASSWORD: ${{ secrets.TORRENTIAL_ANDROID_KEY_PASSWORD }}
+        run: |
+          umask 077
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          export TORRENTIAL_ANDROID_KEYSTORE="$RUNNER_TEMP/release.keystore"
+          ./gradlew bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: torrential-android-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error

@@ -1,10 +1,6 @@
-appId: dev.torrential.tv
+appId: dev.torrential.app
 name: Every page opens
 ---
-- runFlow:
-    when: { visible: { id: "address_input" } }
-    file: lib/connect.yaml
-    env: { ADDRESS: "${ENGINE}" }
 - extendedWaitUntil: { visible: "Downloads", timeout: 20000 }
 - tapOn: "Downloads"
 - extendedWaitUntil: { visible: "Watch|.*[Nn]othing.*|.*download.*", timeout: 10000 }
@@ -16,4 +12,5 @@ name: Every page opens
       - extendedWaitUntil: { visible: ".*TMDB.*", timeout: 10000 }
       - takeScreenshot: settings
 - tapOn: "Search"
-- extendedWaitUntil: { visible: "Search for a film.*", timeout: 10000 }
+# Maestro cannot read the placeholder of the search field, so this looks for the words under it.
+- extendedWaitUntil: { visible: "Search for a film or a show to watch.*", timeout: 10000 }

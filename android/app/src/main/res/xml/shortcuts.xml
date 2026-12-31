@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="settings"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/action_settings_short">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="dev.torrential.app"
+            android:targetClass="dev.torrential.app.policy.SettingsActivity" />
+    </shortcut>
+</shortcuts>

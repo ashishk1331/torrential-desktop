@@ -1,9 +1,5 @@
-appId: dev.torrential.tv
+appId: dev.torrential.app
 ---
-- runFlow:
-    when: { visible: { id: "address_input" } }
-    file: connect.yaml
-    env: { ADDRESS: "${ENGINE}" }
 - extendedWaitUntil: { visible: "Downloads", timeout: 20000 }
 - tapOn: "Downloads"
 - extendedWaitUntil: { visible: "Watch", timeout: 15000 }
@@ -11,5 +7,10 @@ appId: dev.torrential.tv
 - extendedWaitUntil: { notVisible: "Watch", timeout: 10000 }
 # The controls hide while a video plays, so pause it: the Play button then proves that a video is loaded.
 - waitForAnimationToEnd: { timeout: 6000 }
-- pressKey: Remote Dpad Center
-- extendedWaitUntil: { visible: "Play \\(Space\\)", timeout: 8000 }
+# They may fade just as the tap on Pause lands, which then only shows them again, so it gets another go.
+- retry:
+    maxRetries: 2
+    commands:
+      - tapOn: { point: "50%,30%" }
+      - tapOn: 'Pause \(Space\)'
+      - extendedWaitUntil: { visible: 'Play \(Space\)', timeout: 8000 }

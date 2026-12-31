@@ -12,7 +12,7 @@ a sidecar and serves the existing web UI from loopback in a native window.
 
 - **Website / downloads:** https://ashishk1331.github.io/torrential-desktop/
 - **Releases:** https://github.com/ashishk1331/torrential-desktop/releases
-- **Platforms:** macOS 14+ (Apple silicon), Windows 10/11 x64, Linux x64
+- **Platforms:** macOS 14+ (Apple silicon), Windows 10/11 x64, Linux x64, Android 9+ (64-bit ARM)
 
 ## Using the app
 
@@ -57,7 +57,7 @@ TMDB ready out of the box.
   - `ui/` — local splash and boot-error page
   - `scripts/` — engine staging and version-check scripts
   - `README.md` — build, dev, and verification guide
-- `android-tv/` — Android TV / Google TV WebView shell (see `android-tv/README.md`)
+- `android/` — Android app (see `android/README.md`)
 - `docs/` — GitHub Pages site, banner, implementation plans, and Android TV privacy policy
 - `DESIGN.md` — design system
 
@@ -94,9 +94,13 @@ contains:
 
 Pushing a new tag publishes the release and its platform assets.
 
-## Android TV
+## Android
 
-The Android TV client lives in `android-tv/` and pairs with a Torrential engine
-running on another machine. See [`android-tv/README.md`](android-tv/README.md),
-[`docs/android-tv-plan.md`](docs/android-tv-plan.md), and
-[`docs/android-tv-privacy.md`](docs/android-tv-privacy.md).
+The Android app runs the engine on the phone itself, so films download and play
+there without a computer. Get the APK from the
+[download page](https://ashishk1331.github.io/torrential-desktop/), open it, and
+allow your browser to install apps when Android asks. It needs Android 9 or
+newer on a 64-bit ARM phone.
+
+The app lives in `android/`. See [`android/README.md`](android/README.md) for
+building and releasing it.

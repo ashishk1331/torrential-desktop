@@ -1,0 +1,7 @@
+appId: dev.torrential.app
+name: A fresh install opens on search with no setup screen
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: "Search", timeout: 15000 }
+- takeScreenshot: fresh-search

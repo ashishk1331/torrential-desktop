@@ -1,13 +1,15 @@
-appId: dev.torrential.tv
-name: Find a film and open its page (needs KEEP=1 after pairing)
+appId: dev.torrential.app
+name: Find a film and open its page
 ---
 - extendedWaitUntil: { visible: "Downloads", timeout: 20000 }
-- tapOn: "Search films and shows"
+# The hint in the empty box is not readable for Maestro.
+- tapOn: { point: "50%,14%" }
 - inputText: ${FILM}
 - hideKeyboard
-- extendedWaitUntil: { visible: "${FILM}, .*", timeout: 20000 }
+# The film is "name, year"; the name alone is also in the search box.
+- extendedWaitUntil: { visible: "${FILM}, [0-9]+", timeout: 20000 }
 - takeScreenshot: results
-- tapOn: "${FILM}, .*"
+- tapOn: "${FILM}, [0-9]+"
 - extendedWaitUntil: { visible: "[0-9]+m", timeout: 25000 }
-- scrollUntilVisible: { element: "Play|Resume.*", direction: DOWN, timeout: 15000 }
+- scrollUntilVisible: { element: "(Play|Resume).*", direction: DOWN, timeout: 15000 }
 - takeScreenshot: title

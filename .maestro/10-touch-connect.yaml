@@ -1,8 +1,0 @@
-appId: dev.torrential.tv
-name: Connect works with a single tap
----
-- tapOn: { id: "address_input" }
-- inputText: "ftp://nowhere"
-- hideKeyboard
-- tapOn: { id: "connect_button" }
-- assertVisible: { id: "setup_error" }

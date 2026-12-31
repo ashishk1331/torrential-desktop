@@ -1,15 +1,18 @@
-appId: dev.torrential.tv
+appId: dev.torrential.app
 name: Subtitles, player settings and fullscreen
 ---
 - runFlow: lib/watch.yaml
-- tapOn: "Subtitles \(C turns them on or off\)"
+# Maestro cannot read the names of the two buttons that open a menu.
+- tapOn: { point: "70%,90%" }
+- extendedWaitUntil: { visible: "Timing and look", timeout: 8000 }
 - takeScreenshot: subtitles
 - back
-- tapOn: "Settings"
+- tapOn: { point: "81%,90%" }
+- waitForAnimationToEnd: { timeout: 2000 }
 - takeScreenshot: settings
 - back
-- tapOn: "Fullscreen \(F\)"
+- tapOn: 'Fullscreen \(F\)'
 - waitForAnimationToEnd: { timeout: 2000 }
 - takeScreenshot: fullscreen
 - back
-- assertVisible: "Play \(Space\)"
+- assertVisible: 'Play \(Space\)'

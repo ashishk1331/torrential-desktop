@@ -16,12 +16,18 @@ __pycache__/
 *.pyc
 
 # Android
-/android-tv/.gradle
-/android-tv/build
-/android-tv/app/build
-/android-tv/local.properties
-/android-tv/keystore.properties
-/android-tv/*.jks
-/android-tv/*.keystore
+/android/.gradle
+/android/build
+/android/app/build
+/android/local.properties
+/android/keystore.properties
+/android/*.jks
+/android/*.keystore
 .idea/
 *.iml
+
+/android/.gradle
+/android/build
+/android/app/build
+/android/ffmpeg/out
+/android/engine/*.tar.gz
